@@ -1,3 +1,16 @@
+
+# Submission Notes - Muhammad Fachry Noorchoolish Arif
+
+I have completed the Backend Developer assignment. All functional tests are passing.
+
+### Key Implementation Details:
+* Many-to-Many Relationship: Implement the pivot table migration between `books` and `authors`.
+* API Resources: Completed `AuthorResource`, `BookResource`, `BookContentResource`, and `BookReviewResource` to match the required JSON structure.
+* External API & Queues: Integrate the third-party ISBN API using Laravel's `Http` facade with the data fetching and `book_contents` insertion handled via Laravel Queues.
+* Custom Helper: Created the `usd_to_rupiah_format` helper for the `price_rupiah` field.
+* Filtering & Sorting: Implement Eloquent querying for pagination, sorting by title and avg_review, and filtering by title and author IDs.
+
+____
 # Introduction
 You are working on an online bookstore application. You have to finish a few web API methods.
 
