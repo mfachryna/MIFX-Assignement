@@ -18,7 +18,14 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+
 Route::get('/books', 'BooksController@index');
-Route::post('/books', 'BooksController@store');
-Route::post('/books/{id}/reviews', 'BooksReviewController@store');
-Route::delete('/books/{bookId}/reviews/{reviewId}', 'BooksReviewController@destroy');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/books/{id}/reviews', 'BooksReviewController@store');
+
+    Route::middleware('auth.admin')->group(function () {
+        Route::post('/books', 'BooksController@store');
+        Route::delete('/books/{bookId}/reviews/{reviewId}', 'BooksReviewController@destroy');
+    });
+});
