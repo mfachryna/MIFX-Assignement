@@ -16,6 +16,10 @@ class BookContentResource extends JsonResource
     {
         return [
             // @TODO implement
+            "id" => $this->id,
+            "title" => $this->title,
+            "label" => $this->label,
+            "page_number" => $this->page_number,
         ];
     }
 }
