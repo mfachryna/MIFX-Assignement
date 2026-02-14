@@ -17,8 +17,14 @@ class BooksController extends Controller
     public function index(Request $request)
     {
         // @TODO implement
-        
-        return BookResource::collection();
+        $books = Book::query()
+            ->index()
+            ->filterByTitle($request->input('title'))
+            ->filterByAuthors($request->input('authors'))
+            ->sortBy($request->input('sortColumn'), $request->input('sortDirection', 'ASC'))
+            ->paginate($request->input('per_page', 15));
+
+        return BookResource::collection($books);
     }
 
     public function store(PostBookRequest $request)

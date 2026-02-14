@@ -16,6 +16,19 @@ class BookResource extends JsonResource
     {
         return [
             // @TODO implement
+            "id" => $this->id,
+            "title" => $this->title,
+            "isbn" => $this->isbn,
+            "description" => $this->description,
+            "price" => $this->price,
+            "published_year" => $this->published_year,
+            "authors" => $this->authors,
+            "review" => [
+                "avg" => round($this->reviews_avg_review ?? 0),
+                "count" => $this->reviews_count ?? 0,
+            ],
+            "book_contents" => $this->bookContents,
+            "price_rupiah" => usd_to_rupiah_format($this->price)
         ];
     }
 }

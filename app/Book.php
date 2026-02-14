@@ -2,13 +2,15 @@
 
 namespace App;
 
+use App\Scope\BookScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Book extends Model
 {
-    use HasFactory;
+    use HasFactory, BookScope;
+
     public $timestamps = false;
 
     /**
