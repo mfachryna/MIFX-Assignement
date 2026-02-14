@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Book;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 interface BookRepositoryInterface
@@ -13,4 +14,9 @@ interface BookRepositoryInterface
         string $sortDirection = 'ASC',
         int $perPage = 15
     ): LengthAwarePaginator;
+
+    public function store(
+        array $data,
+        array $authors
+    ): Book;
 }

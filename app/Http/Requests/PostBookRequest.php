@@ -25,7 +25,13 @@ class PostBookRequest extends FormRequest
     {
         // @TODO implement
         return [
-            //
+            'isbn' => 'bail|required|string|digits:13|unique:books,isbn',
+            'title' => 'required|string',
+            'description' => 'required|string',
+            'authors' => 'required|array|min:1',
+            'authors.*' => 'required|integer|exists:authors,id',
+            'published_year' => 'required|integer|between:1900,2020',
+            'price' => 'required|numeric',
         ];
     }
 }

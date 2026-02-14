@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Book;
 use App\Http\Requests\PostBookRequest;
 use App\Http\Resources\BookResource;
 use App\Repositories\BookRepositoryInterface;
@@ -34,8 +33,19 @@ class BooksController extends Controller
     public function store(PostBookRequest $request)
     {
         // @TODO implement
-        $book = new Book();
+        $data = $request->only([
+            'isbn',
+            'title',
+            'description',
+            'published_year',
+            'price'
+        ]);
 
-        return new BookResource($book);
+        $book = $this->bookRepository->store(
+            $data,
+            $request->input('authors')
+        );
+
+        return (new BookResource($book))->response()->setStatusCode(201);
     }
 }

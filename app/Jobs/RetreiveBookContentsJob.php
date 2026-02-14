@@ -34,6 +34,25 @@ class RetreiveBookContentsJob implements ShouldQueue
      */
     public function handle()
     {
-        // @TODO implement
+        $response = Http::get("https://rak-buku-api.vercel.app/api/books/{$this->book->isbn}");
+
+        if ($response->successful()) {
+            $contents = $response->json('data.details.table_of_contents', []);
+            foreach ($contents as $content) {
+                $this->book->bookContents()->create([
+                    'label' => $content['label'],
+                    'title' => $content['title'],
+                    'page_number' => $content['pagenum'],
+                ]);
+            }
+
+            return;
+        }
+
+        $this->book->bookContents()->create([
+            'label' => null,
+            'title' => 'Cover',
+            'page_number' => 1,
+        ]);
     }
 }
