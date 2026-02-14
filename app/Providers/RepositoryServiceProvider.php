@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Repositories\BookRepository;
-use App\Repositories\BookRepositoryInterface;
+use App\Repositories\Book\BookRepository;
+use App\Repositories\Book\BookRepositoryInterface;
 use App\Repositories\BookReview\BookReviewRepository;
 use App\Repositories\BookReview\BookReviewRepositoryInterface;
 use Illuminate\Support\ServiceProvider;

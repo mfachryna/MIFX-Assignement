@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PostBookRequest;
 use App\Http\Resources\BookResource;
-use App\Repositories\BookRepositoryInterface;
+use App\Repositories\Book\BookRepositoryInterface;
 use Illuminate\Http\Request;
 
 class BooksController extends Controller
