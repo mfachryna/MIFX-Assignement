@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Repositories;
+
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
+interface BookRepositoryInterface
+{
+    public function index(
+        ?string $title,
+        ?string $authors,
+        ?string $sortColumn,
+        string $sortDirection = 'ASC',
+        int $perPage = 15
+    ): LengthAwarePaginator;
+}
